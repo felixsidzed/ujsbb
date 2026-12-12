@@ -1,13 +1,13 @@
 --!optimize 2
 
 const ujsbb = require(".")
-const fs = (require)("@lune/fs")
-const serde = (require)("@lune/serde")
-
-const process = (require)("@lune/process")
+const fs = (require)("@merry/fs")
+const serde = (require)("@merry/serde")
 
 local data = ujsbb(fs.readFile("input.luau"))
+for _, v in data do
+	v.DATA = serde.encode("json", v.DATA)
+	v.DATA = (v :: any).DATA:gsub("\"Prop\":{}", "\"Prop\":[]"):gsub("\"Req\":{}", "\"Req\":[]")
+end
 
-local result = process.exec("py", { "fuckasslune.py", serde.encode("json", data) })
-assert(result.ok, result.stderr)
-print(result.stdout)
+print(serde.encode("base64", serde.compress("zstd", serde.encode("json", data))))

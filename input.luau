@@ -5,8 +5,8 @@ Skill("tlpur", 0, function()
 		local pxn = `px{i}`
 		local nextb = spawnBranches[i + 1]
 
-		local collided = branch(function()
-			Connect(pxn, math.huge, 3)
+		local collided = NewBranch(function()
+			Connect(pxn, 9e39, 3)
 			if nextb then Branch(nextb) end
 		end)
 		spawnBranches[i] = NewBranch(function()

@@ -1,8 +1,7 @@
 --!strict
 --!optimize 2
 
-const luau = (require)("@lune/luau")
-const serde = (require)("@lune/serde")
+const luau = (require)("@merry/luau")
 
 local rootEnv = {}
 local timelineEnv = { vector = vector, math = math, print = print }
@@ -478,14 +477,12 @@ do
 end
 
 return function(source: string)
-	assert(setfenv(luau.load(luau.compile(string, {
+	table.clear(data)
+	assert(setfenv(luau.load(luau.compile(source, {
 		optimizationLevel = 2,
 		coverageLevel = 0,
 		debugLevel = 1
 	})), rootEnv))()
 
-	for _, v in data do
-		v.DATA = serde.encode("json", v.DATA)
-		v.DATA = (v :: any).DATA:gsub("\"Prop\":{}", "\"Prop\":[]"):gsub("\"Req\":{}", "\"Req\":[]")
-	end
+	return data
 end
